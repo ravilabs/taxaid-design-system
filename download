@@ -1,0 +1,203 @@
+/* =========================================================
+   Taxaid Design System — v3.7
+   Business Tax & Financial Compliance
+   Author: Ravi Bheesetty
+
+   LOVABLE.DEV SETUP:
+   1. Add Poppins + Source Code Pro to your index.html
+   2. Paste the @layer base block into src/index.css
+      (after your @tailwind directives)
+   3. Import taxaid-tailwind.config.js into tailwind.config.ts
+   ========================================================= */
+
+/* ── Google Fonts — paste into index.html <head> ────────── */
+/*
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+*/
+
+@layer base {
+  :root {
+    /* ── Brand · Primary Indigo Scale ─────────────────────── */
+    --taxaid-primary:         #556EE6;
+    --taxaid-primary-hover:   #4458CC;
+    --taxaid-primary-50:      #EEF1FF;
+    --taxaid-primary-200:     #C4CDFA;
+    --taxaid-primary-400:     #8B98F2;
+    --taxaid-primary-600:     #556EE6;
+    --taxaid-primary-700:     #3A52C4;
+    --taxaid-primary-800:     #2B3A8C;
+    --taxaid-primary-900:     #1C2660;
+
+    /* ── Semantic Colors ─────────────────────────────────── */
+    --taxaid-success:         #34C38F;
+    --taxaid-success-subtle:  #E6F9F2;
+    --taxaid-success-text:    #0B7A56;
+
+    --taxaid-warning:         #F1B44C;
+    --taxaid-warning-subtle:  #FDF5E8;
+    --taxaid-warning-text:    #9D6A00;
+
+    --taxaid-danger:          #F46A6A;
+    --taxaid-danger-subtle:   #FEEDED;
+    --taxaid-danger-text:     #C23535;
+
+    --taxaid-info:            #50A5F1;
+    --taxaid-info-subtle:     #EBF5FE;
+    --taxaid-info-text:       #1470B8;
+
+    /* ── Surface & Layout ───────────────────────────────── */
+    --taxaid-sidebar:         #2B3A67;
+    --taxaid-sidebar-hover:   #344578;
+    --taxaid-page-bg:         #F8F8FB;
+    --taxaid-surface:         #FFFFFF;
+    --taxaid-surface-alt:     #FAFAFA;
+    --taxaid-border:          #EFF2F7;
+    --taxaid-border-strong:   #DEE2E6;
+
+    /* ── Text ───────────────────────────────────────────── */
+    --taxaid-text-primary:    #495057;
+    --taxaid-text-secondary:  #74788D;
+    --taxaid-text-muted:      #ADB5BD;
+    --taxaid-text-on-dark:    #FFFFFF;
+
+    /* ── Typography ─────────────────────────────────────── */
+    --taxaid-font-sans:       'Poppins', -apple-system, sans-serif;
+    --taxaid-font-mono:       'Source Code Pro', 'Courier New', monospace;
+
+    /* ── Spacing (4px base grid) ─────────────────────────── */
+    --taxaid-sp-1:   4px;
+    --taxaid-sp-2:   8px;
+    --taxaid-sp-3:   12px;
+    --taxaid-sp-4:   16px;
+    --taxaid-sp-5:   20px;
+    --taxaid-sp-6:   24px;
+    --taxaid-sp-8:   32px;
+    --taxaid-sp-10:  40px;
+    --taxaid-sp-12:  48px;
+
+    /* ── Border Radius ──────────────────────────────────── */
+    --taxaid-radius-sm:   4px;    /* Tags, chips */
+    --taxaid-radius-md:   6px;    /* Buttons, inputs */
+    --taxaid-radius-lg:   8px;    /* Cards, panels */
+    --taxaid-radius-xl:   12px;   /* Modals, sheets */
+    --taxaid-radius-full: 50px;   /* Badges, pills */
+
+    /* ── Elevation ──────────────────────────────────────── */
+    --taxaid-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);    /* Cards */
+    --taxaid-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.10);   /* Dropdowns */
+    --taxaid-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.14);   /* Modals */
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   Utility Classes — ready to use in JSX className=""
+   ────────────────────────────────────────────────────────── */
+
+/* Mono display for GSTINs, ARNs, tax amounts */
+.taxaid-mono {
+  font-family: var(--taxaid-font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* KPI card — left-border variant */
+.taxaid-kpi-card {
+  background: var(--taxaid-surface);
+  border-radius: var(--taxaid-radius-lg);
+  padding: var(--taxaid-sp-5);
+  box-shadow: var(--taxaid-shadow-sm);
+  border-left: 3px solid var(--taxaid-primary);
+}
+.taxaid-kpi-card.success { border-left-color: var(--taxaid-success); }
+.taxaid-kpi-card.warning { border-left-color: var(--taxaid-warning); }
+.taxaid-kpi-card.danger  { border-left-color: var(--taxaid-danger); }
+.taxaid-kpi-card.info    { border-left-color: var(--taxaid-info); }
+
+/* Base badge */
+.taxaid-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 12px;
+  border-radius: var(--taxaid-radius-full);
+  white-space: nowrap;
+}
+.taxaid-badge-filed      { background: var(--taxaid-success-subtle); color: var(--taxaid-success-text); }
+.taxaid-badge-processing { background: var(--taxaid-info-subtle);    color: var(--taxaid-info-text); }
+.taxaid-badge-pending    { background: var(--taxaid-warning-subtle); color: var(--taxaid-warning-text); }
+.taxaid-badge-overdue    { background: var(--taxaid-danger-subtle);  color: var(--taxaid-danger-text); }
+.taxaid-badge-draft      {
+  background: var(--taxaid-page-bg);
+  color: var(--taxaid-text-secondary);
+  border: 1px solid var(--taxaid-border);
+}
+
+/* Filing type tags — monospace */
+.taxaid-tag {
+  font-family: var(--taxaid-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--taxaid-radius-sm);
+  display: inline-block;
+}
+.taxaid-tag-gst  { background: #EEF1FF; color: #3A52C4; }
+.taxaid-tag-tds  { background: #FDF5E8; color: #9D6A00; }
+.taxaid-tag-it   { background: #E6F9F2; color: #0B7A56; }
+.taxaid-tag-info { background: #EBF5FE; color: #1470B8; }
+.taxaid-tag-err  { background: #FEEDED; color: #C23535; }
+
+/* Alert strip — left-border accent */
+.taxaid-alert {
+  border-radius: 0 var(--taxaid-radius-md) var(--taxaid-radius-md) 0;
+  padding: 13px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-left: 3px solid;
+}
+.taxaid-alert-success { background: var(--taxaid-success-subtle); border-color: var(--taxaid-success); }
+.taxaid-alert-warning { background: var(--taxaid-warning-subtle); border-color: var(--taxaid-warning); }
+.taxaid-alert-danger  { background: var(--taxaid-danger-subtle);  border-color: var(--taxaid-danger); }
+.taxaid-alert-info    { background: var(--taxaid-info-subtle);    border-color: var(--taxaid-info); }
+
+/* Sidebar base */
+.taxaid-sidebar {
+  background: var(--taxaid-sidebar);
+  width: 240px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.taxaid-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--taxaid-radius-md);
+  margin: 1px 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.taxaid-sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.taxaid-sidebar-item.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-weight: 500;
+}
+.taxaid-sidebar-section-label {
+  padding: 12px 16px 4px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+}

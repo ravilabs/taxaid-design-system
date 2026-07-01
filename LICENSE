@@ -1,0 +1,36 @@
+# Contributing to Taxaid Design System
+
+Thanks for considering a contribution. This project stays useful only if it keeps matching real needs in Indian tax and compliance software, so practical contributions are especially welcome.
+
+## Ways to contribute
+
+- **New components** — anything common to filing/compliance UI that isn't covered yet (date-range pickers for filing periods, document upload zones, multi-step filing wizards)
+- **Additional filing-type tags** — new GST/TDS/ITR/PF form codes as tax rules evolve
+- **Dark mode** — a parallel token set under `tokens/` (not yet built)
+- **Accessibility fixes** — contrast, keyboard navigation, screen-reader labels
+- **Bug reports** — broken demo states, incorrect token values, component prop issues
+
+## Ground rules
+
+1. **Token-first.** Never hardcode a hex color, font, or spacing value in a component — reference the CSS variable or Tailwind class instead. If a value you need doesn't exist yet, add it to `tokens/taxaid-tokens.css` and `tokens/taxaid-tailwind.config.js` first.
+2. **No new dependencies** in `components/` beyond React itself, unless discussed in an issue first.
+3. **Match the existing visual language** — Poppins for UI text, Source Code Pro for tax IDs/amounts/codes, 4px spacing grid, the existing radius and elevation scale.
+4. **Every component needs a usage comment** at the top of the file (props, example, one-line description) — see any existing component for the format.
+
+## Submitting a change
+
+1. Open an issue first for anything beyond a small fix, so direction can be agreed before you put in the work.
+2. Fork the repo, make your change on a feature branch.
+3. Update `index.html` demo and `components/README.md` if you've added or changed a component.
+4. Add an entry to `CHANGELOG.md` under "Unreleased."
+5. Open a pull request with a short description of what changed and why.
+
+## Code style
+
+- Plain JSX, functional components, no class components
+- Inline Tailwind classes preferred over separate CSS files
+- Keep components self-contained — no shared state, no context providers
+
+## Questions
+
+Open an issue, or reach out via [tfpm.space](https://tfpm.space).
